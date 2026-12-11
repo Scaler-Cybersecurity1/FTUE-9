@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML Basics Lab · Scaler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher for complete beginners. Nothing to win or lose, only things to watch.
+   IDEA: "see behind the page": every tab puts the HTML and the page side by side, so the link between them is visible.
+   COLOUR and TYPE: white and soft grey ground, blue for actions, yellow labels, green good / red warning; Plus Jakarta Sans + Inter + JetBrains Mono for code. */
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f0;--blue:#2f6fd0;--blue2:#e8f0fd;--yel:#fde7ad;--yel2:#fff6dc;--grn:#1f9d59;--grn2:#e3f5ea;--red:#d9483b;--red2:#fde6e3;--pur:#7a4fd0;--pur2:#efe8fd;--org:#e48a1c;--org2:#fdeedb;--code:#1e2533;--hd:'Plus Jakarta Sans',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0;text-wrap:balance}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #8fb4f0;outline-offset:2px}
+.btn{min-height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:16px}
+.btn:hover{background:#f0f3f8}
+.btn.big{min-height:58px;padding:0 28px;font-size:18px;background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,111,208,.25)}
+.btn.big:hover{background:#255ebb}
+.btn.play{background:var(--grn);border-color:var(--grn);color:#fff;box-shadow:0 6px 16px rgba(31,157,89,.25)}.btn.play:hover{background:#17844a}.btn.play.playing{background:#fff;color:var(--grn)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+.top h1{font-size:clamp(24px,3vw,32px)}
+.top p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}
+.brand b{font-family:var(--hd);font-size:18px;color:var(--blue)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;border:0;background:none;padding:12px 14px 14px;border-bottom:3px solid transparent;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center;min-height:48px;font-size:16px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.tab .n{width:26px;height:26px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-size:14px}
+.panel{display:none;padding-block:22px 44px}.panel.on{display:block}
+.intro h2{font-size:clamp(24px,2.8vw,30px);margin-bottom:12px}
+.todo{display:flex;gap:12px;align-items:flex-start;background:var(--yel);border-radius:16px;padding:14px 18px;margin-bottom:16px;font-weight:600}
+.todo span{flex:none;font-size:22px;line-height:1.2}
+.say{padding:18px 20px;font-size:17px}
+.say b{display:block;font-family:var(--hd);font-size:20px;margin-bottom:4px}
+.word{display:inline-block;margin-top:10px;font-size:14px;color:var(--muted)}
+.word em{font-style:normal;font-weight:700;color:var(--blue);background:var(--blue2);padding:2px 10px;border-radius:99px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.safe{margin-top:18px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+/* code box */
+.code{background:var(--code);color:#e6ebf3;border-radius:16px;font:14.5px/1.7 var(--mono);padding:16px 0;overflow:auto;margin:0;tab-size:2}
+.code .ln{display:block;padding:0 18px;white-space:pre;transition:background .5s}
+.code .ln.new{background:rgba(253,231,173,.18);box-shadow:inset 4px 0 0 #f5c842}
+.code .ln.hl{background:rgba(143,180,240,.22);box-shadow:inset 4px 0 0 #8fb4f0}
+.t{color:#7fb6ff}.a{color:#f5c842}.s{color:#9be29f}.c{color:#8a93a6;font-style:italic}.tx{color:#fff}
+/* fake browser */
+.browser{overflow:hidden;display:flex;flex-direction:column}
+.bbar{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#eef1f6;border-bottom:1px solid var(--line)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#d6dbe4;flex:none}
+.bbar i:nth-child(1){background:#f1a39b}.bbar i:nth-child(2){background:#f5d48a}.bbar i:nth-child(3){background:#a8dcb5}
+.btab{background:#fff;border-radius:10px 10px 0 0;padding:4px 14px;font-size:13px;font-weight:600;margin-left:6px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#f7f9fc;border-bottom:1px solid var(--line);font-size:14px}
+.addr .pill{flex:1;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-family:var(--mono);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{position:absolute;left:0;bottom:0;background:#eef1f6;border:1px solid #cfd6e2;border-radius:0 10px 0 0;padding:4px 12px;font:13px var(--mono);opacity:0;transition:opacity .2s;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>HTML Basics: Pages, Links &amp; Forms</h1>
+      <p>FTUE Class 9 · Look behind the page and see how it is made</p>
+    </div>
+    <a class="brand" href="https://www.scaler.com/" target="_blank" rel="noopener">Made by <b>Scaler</b></a>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Activities">
+    <button class="tab" role="tab" id="t-build" aria-controls="p-build" aria-selected="true"><span class="n">1</span>Watch a page being built</button>
+    <button class="tab" role="tab" id="t-link" aria-controls="p-link" aria-selected="false"><span class="n">2</span>Where does a link go?</button>
+    <button class="tab" role="tab" id="t-form" aria-controls="p-form" aria-selected="false"><span class="n">3</span>A form becomes a URL</button>
+    <button class="tab" role="tab" id="t-xray" aria-controls="p-xray" aria-selected="false"><span class="n">4</span>X-ray a page</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= TAB 1: BUILD ================= -->
+<style>
+.g1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.g1 .code{height:430px}
+.g1 textarea{width:100%;height:430px;border:0;border-radius:16px;background:var(--code);color:#fff;font:14.5px/1.7 var(--mono);padding:16px 18px;resize:vertical;tab-size:2}
+.g1 .browser{height:430px}
+.g1 iframe{flex:1;width:100%;border:0;background:#fff}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.anat{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:12px;font:14px var(--mono)}
+.anat span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:10px;border:2px solid}
+.anat small{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.anat .o{border-color:var(--blue);background:var(--blue2)}.anat .o small{color:var(--blue)}
+.anat .ct{border-color:#c9cfda;background:#fafbfd}.anat .ct small{color:var(--muted)}
+.anat .at{border-color:var(--org);background:var(--org2)}.anat .at small{color:var(--org)}
+.progress{display:flex;gap:6px;margin-top:14px}
+.progress i{flex:1;height:8px;border-radius:99px;background:#e3e8f0;transition:background .3s}
+.progress i.on{background:var(--blue)}
+.modes{display:inline-flex;background:#eef1f6;border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.modes button{border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--muted);min-height:40px}
+.modes button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:600 14px var(--mono);min-height:40px}
+.chips button:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:860px){.g1,.under{grid-template-columns:minmax(0,1fr)}.g1 .code,.g1 textarea,.g1 .browser{height:340px}}
+</style>
+<section class="panel on wrap" id="p-build" role="tabpanel" aria-labelledby="t-build">
+  <div class="intro"><h2>HTML on the left. The page on the right.</h2></div>
+  <div class="todo"><span>👉</span><div>Press <u>Play the whole build</u> and just watch, or press <u>Add the next line</u> to go one step at a time.</div></div>
+  <div class="g1">
+    <div>
+      <div class="modes" role="group" aria-label="Code view">
+        <button id="b-watch" aria-pressed="true">👀 Watch mode</button>
+        <button id="b-edit" aria-pressed="false">✏️ Type it yourself</button>
+      </div>
+      <pre class="code" id="b-code" aria-label="HTML code"></pre>
+      <textarea id="b-ta" spellcheck="false" aria-label="Edit the HTML" hidden></textarea>
+    </div>
+    <div class="card browser" style="margin-top:54px">
+      <div class="bbar"><i></i><i></i><i></i><span class="btab" id="b-tab">New tab</span></div>
+      <div class="addr">🔒<span class="pill">railquick.html</span></div>
+      <iframe id="b-frame" title="Page preview" sandbox></iframe>
+    </div>
+  </div>
+  <div class="under">
+    <div>
+      <div class="btnrow"><button class="btn big play" id="b-play">▶ Play the whole build</button><button class="btn big" id="b-next">Add the next line ▶</button><button class="btn" id="b-reset">Start again</button></div>
+      <div class="progress" id="b-prog"></div>
+      <div id="b-chipbox" hidden>
+        <p class="lbl" style="margin-top:14px">Quick add (puts it just before &lt;/body&gt;)</p>
+        <div class="chips" id="b-chips"></div>
+      </div>
+    </div>
+    <div class="card say" aria-live="polite"><b id="b-title">An empty page</b><span id="b-text">Press the blue button to start.</span><div id="b-anat"></div><span class="word" id="b-word"></span></div>
+  </div>
+</section>
+
+<!-- ================= TAB 2: LINKS ================= -->
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.mail{position:relative;padding-bottom:30px}
+.mailbody{padding:22px 24px 26px}
+.mailhead{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 18px var(--hd);flex:none}
+.mailhead b{display:block}.mailhead small{color:var(--muted)}
+.mailbody p{margin:0 0 14px}
+.lk{color:#1a56c4;text-decoration:underline;font-weight:600;cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px;transition:background .2s}
+.lk:hover,.lk:focus,.lk.on{background:var(--yel)}
+.lkbtn{display:inline-block;background:var(--org);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.lkbtn:hover,.lkbtn:focus,.lkbtn.on{box-shadow:0 0 0 5px var(--yel);transform:translateY(-1px)}
+.truth{padding:20px}
+.truth .row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.truth .row:last-of-type{border-bottom:0}
+.truth .row span{font-size:14px;font-weight:700;color:var(--muted)}
+.truth .row code{font:14px var(--mono);background:#f3f5f9;padding:6px 10px;border-radius:8px;word-break:break-all}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:14px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.verdict.ok{background:var(--grn2);color:#146b3c}.verdict.bad{background:var(--red2);color:#a3291f}.verdict.wait{background:#f3f5f9;color:var(--muted)}
+.mini-code{margin-top:16px}
+.mini-code .code{padding:14px 0;font-size:14px}
+.mini-code .w{background:rgba(143,180,240,.28);border-radius:4px;padding:1px 2px}
+.mini-code .h{background:rgba(245,200,66,.3);border-radius:4px;padding:1px 2px}
+.keys{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seen{display:flex;gap:8px;margin-top:14px}
+.seen i{flex:1;height:8px;border-radius:99px;background:#e3e8f0}.seen i.on{background:var(--grn)}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}.truth .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel wrap" id="p-link" role="tabpanel" aria-labelledby="t-link">
+  <div class="intro"><h2>The words on a link can say anything</h2></div>
+  <div class="todo"><span>👉</span><div>Point your mouse at each link (or tap it on a phone). Look at the grey bar at the bottom left, then read the card on the right. Or press <u>Check all 3 links for me</u>.</div></div>
+  <div class="btnrow" style="margin-bottom:16px"><button class="btn big play" id="l-play">▶ Check all 3 links for me</button></div>
+  <div class="g2">
+    <div class="card browser mail">
+      <div class="bbar"><i></i><i></i><i></i><span class="btab">Inbox</span></div>
+      <div class="mailbody">
+        <div class="mailhead"><div class="ava">R</div><div><b>RailQuick Support</b><small>To: you · Today, 9:41 AM</small></div></div>
+        <p>Hello traveller,</p>
+        <p>Your trip on 20 December is confirmed. <a class="lk" data-k="0" tabindex="0">Check your booking</a> any time.</p>
+        <p>Missed a refund? Claim it here: <a class="lk" data-k="1" tabindex="0">www.railquick.example/refund</a></p>
+        <p>Your account will be blocked in 24 hours unless you verify it.</p>
+        <a class="lkbtn" data-k="2" tabindex="0">Verify my account</a>
+      </div>
+      <div class="status" id="l-status"></div>
+    </div>
+    <div>
+      <div class="card truth" aria-live="polite">
+        <p class="lbl">What the HTML really says</p>
+        <div class="row"><span>Words you see</span><code id="l-words">Point at a link…</code></div>
+        <div class="row"><span>Real address (href)</span><code id="l-href">…</code></div>
+        <div class="verdict wait" id="l-verdict"><span>🔎</span><span>Point at any link on the left.</span></div>
+        <div class="mini-code"><pre class="code" id="l-code"><span class="ln c">&lt;!-- the link's HTML appears here --&gt;</span></pre>
+          <div class="keys"><span><i style="background:#f5c842"></i>href = where it really goes</span><span><i style="background:#8fb4f0"></i>words = what you see</span></div></div>
+      </div>
+      <div class="seen" id="l-seen"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="card say" style="margin-top:16px"><b>The big idea</b>A browser shows the words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code>, but it goes to the address in <code>href</code>. Anyone writing HTML can put any words on any link. Before you click, hover and read the real address.<br><span class="word">New word: <em>href</em> = the link's real destination</span></div>
+  <p class="safe">⚠️ These are made-up addresses for learning. Do not type them into your browser.</p>
+</section>
+
+<!-- ================= TAB 3: FORMS ================= -->
+<style>
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.fpage{padding:22px}
+.fpage h3{font-size:22px;margin-bottom:4px;color:var(--blue)}
+.fpage p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.fld{display:block;margin-bottom:12px;border-radius:14px;padding:8px 10px;margin-inline:-10px;transition:background .25s}
+.fld.hot{background:var(--fc)}
+.fld span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.fld input,.fld select{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff}
+.fld input:focus,.fld select:focus{border-color:var(--bd);outline:none}
+.f-from{--fc:var(--blue2);--bd:var(--blue)}.f-to{--fc:var(--grn2);--bd:var(--grn)}.f-date{--fc:var(--pur2);--bd:var(--pur)}.f-cls{--fc:var(--org2);--bd:var(--org)}
+.urlbox{margin-top:16px;padding:18px 20px}
+.url{font:16px/1.9 var(--mono);word-break:break-all;background:#f3f5f9;border-radius:12px;padding:12px 14px;min-height:56px}
+.url .base{color:var(--muted)}.url .q{color:var(--red);font-weight:700}.url .amp{color:var(--red);font-weight:700}
+.url .p{border-radius:6px;padding:2px 4px;transition:box-shadow .25s}
+.url .p.hot{box-shadow:0 0 0 3px currentColor}
+.p0{background:var(--blue2);color:#1f55aa}.p1{background:var(--grn2);color:#146b3c}.p2{background:var(--pur2);color:#5a35a8}.p3{background:var(--org2);color:#9c5a0b}
+.code .k0{background:rgba(47,111,208,.35);border-radius:4px}.code .k1{background:rgba(31,157,89,.35);border-radius:4px}.code .k2{background:rgba(122,79,208,.4);border-radius:4px}.code .k3{background:rgba(228,138,28,.4);border-radius:4px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.parts span{background:#f3f5f9;border-radius:99px;padding:4px 12px}
+.parts b{color:var(--red);font-family:var(--mono)}
+.fly{position:fixed;z-index:50;font:14px var(--mono);background:var(--yel);padding:6px 12px;border-radius:10px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.15);white-space:nowrap}
+.result{margin-top:14px}
+.result .addr{border-bottom:1px solid var(--line)}
+.srv{padding:16px 18px;min-height:90px}
+.srv table{border-collapse:collapse;font:14px var(--mono)}
+.srv td{padding:4px 14px 4px 0}
+.srv td:first-child{color:var(--muted)}
+hr.sep{border:0;border-top:1px solid var(--line);margin:34px 0 26px}
+.seg{display:inline-flex;background:#eef1f6;border-radius:14px;padding:5px;gap:5px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px 22px;font-weight:800;font-size:16px;color:var(--muted);min-height:46px;font-family:var(--hd)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.g4{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start;margin-top:16px}
+.login{padding:22px}
+.login h3{font-size:20px;margin-bottom:14px}
+.env{margin:14px 16px 16px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font:14px var(--mono);transition:all .3s}
+.env b{display:block;font:700 13px Inter,sans-serif;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.env.full{border-color:var(--grn);background:var(--grn2)}
+.pw{background:var(--red2);color:#a3291f;font-weight:700;border-radius:4px;padding:0 3px}
+@media(max-width:860px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel wrap" id="p-form" role="tabpanel" aria-labelledby="t-form">
+  <div class="intro"><h2>Type in the form. Watch the URL build itself.</h2></div>
+  <div class="todo"><span>👉</span><div>Press <u>Play the demo</u> to watch the form fill itself, or type in the boxes yourself. Every box has a colour: find the same colour in the HTML and in the URL.</div></div>
+  <div class="btnrow" style="margin-bottom:16px"><button class="btn big play" id="f-play">▶ Play the demo</button></div>
+  <div class="g3">
+    <div class="card fpage">
+      <h3>🚆 RailQuick</h3><p>Search trains</p>
+      <label class="fld f-from" data-i="0"><span>From</span><input id="f0" value="Delhi" autocomplete="off"></label>
+      <label class="fld f-to" data-i="1"><span>To</span><input id="f1" value="Mumbai" autocomplete="off"></label>
+      <label class="fld f-date" data-i="2"><span>Date</span><input id="f2" type="date" value="2026-12-20"></label>
+      <label class="fld f-cls" data-i="3"><span>Class</span><select id="f3"><option value="SL">Sleeper (SL)</option><option value="3A" selected>AC 3 Tier (3A)</option><option value="2A">AC 2 Tier (2A)</option></select></label>
+      <button class="btn big" id="f-go" style="width:100%;margin-top:6px">Search ▶</button>
+    </div>
+    <div>
+      <p class="lbl">The HTML behind this form</p>
+      <pre class="code" id="f-code"></pre>
+      <p style="font-size:15px;color:var(--muted);margin:10px 0 0">Each <code>name</code> becomes a label in the URL. What you type becomes its value.</p>
+    </div>
+  </div>
+  <div class="card urlbox" aria-live="polite">
+    <p class="lbl">The URL your browser will open</p>
+    <div class="url" id="f-url"></div>
+    <div class="parts"><span><b>?</b> = the questions start here</span><span><b>name=value</b> = one answer</span><span><b>&amp;</b> = and the next answer</span></div>
+  </div>
+  <div class="card browser result" id="f-res" hidden>
+    <div class="bbar"><i></i><i></i><i></i><span class="btab">Search results</span></div>
+    <div class="addr">🔒<span class="pill" id="f-addr"></span></div>
+    <div class="srv"><p class="lbl">The website's computer reads:</p><table id="f-tab"></table></div>
+  </div>
+
+  <hr class="sep">
+  <div class="intro"><h2>Now a login form. GET or POST?</h2></div>
+  <div class="todo"><span>👉</span><div>Press <u>Show GET, then POST</u>, or press the two buttons yourself. Look where the password ends up each time.</div></div>
+  <div class="btnrow" style="margin-bottom:14px"><button class="btn big play" id="m-play">▶ Show GET, then POST</button></div>
+  <div class="seg" role="group" aria-label="Form method"><button id="m-get" aria-pressed="true">method="GET"</button><button id="m-post" aria-pressed="false">method="POST"</button></div>
+  <div class="g4">
+    <div class="card login">
+      <h3>🔐 Sign in to RailQuick</h3>
+      <label class="fld"><span>Username</span><input id="m-user" value="asha" autocomplete="off"></label>
+      <label class="fld"><span>Password</span><input id="m-pass" type="password" value="Practice123" autocomplete="off"></label>
+      <p style="font-size:13px;color:var(--muted);margin:4px 0 0">A made-up practice password. Change it if you like.</p>
+    </div>
+    <div>
+      <div class="card browser">
+        <div class="bbar"><i></i><i></i><i></i><span class="btab">RailQuick</span></div>
+        <div class="addr">🔒<span class="pill" id="m-addr" style="white-space:normal;word-break:break-all"></span></div>
+        <div class="env" id="m-env"><b>📦 Request body (hidden inside the request)</b><span id="m-body">Empty</span></div>
+      </div>
+      <div class="verdict" id="m-say" aria-live="polite"></div>
+    </div>
+  </div>
+  <pre class="code" id="m-code" style="margin-top:16px"></pre>
+</section>
+
+<!-- ================= TAB 4: X-RAY ================= -->
+<style>
+.xr{position:relative;height:530px;overflow:hidden;user-select:none;touch-action:none}
+.xr .layer{position:absolute;inset:0}
+.xr .front{background:linear-gradient(160deg,#eaf1ff,#fff 60%);display:grid;place-items:center;clip-path:inset(0 0 0 var(--cut,50%))}
+.xr .back{background:var(--code)}
+.xr .back pre{margin:0;padding:52px 0 22px;font:14px/1.75 var(--mono);color:#e6ebf3}
+.lcard{width:min(360px,86%);background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(31,45,61,.14);padding:28px 26px;text-align:center}
+.lcard .logo{font:800 24px var(--hd);color:var(--blue)}
+.lcard p{color:var(--muted);font-size:14px;margin:4px 0 18px}
+.lcard .in{height:46px;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;text-align:left;padding:10px 14px;color:#9aa3b2;font-size:15px}
+.lcard .go{height:48px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.lcard small{display:block;margin-top:12px;color:var(--muted);font-size:12px}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:0;z-index:5}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:#f5c842}
+.handle span{position:absolute;top:50%;left:-26px;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#f5c842;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:ew-resize}
+.tagx{position:absolute;top:12px;z-index:4;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:5px 10px;border-radius:99px}
+.tagx.l{left:12px;background:#f5c842;color:var(--ink)}.tagx.r{right:12px;background:var(--blue);color:#fff}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f5c842;color:var(--ink);font:800 12px Inter,sans-serif;margin-left:8px;vertical-align:1px}
+.xr .ln{display:block;padding:0 22px;white-space:pre;transition:background .3s,box-shadow .3s}
+.xr .ln.clue.lit{background:rgba(245,200,66,.25);box-shadow:inset 4px 0 0 #f5c842}
+.clues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;align-items:start}
+.cl{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;transition:border-color .2s,background .2s}
+.cl:hover{border-color:#f5c842}
+.cl[aria-pressed=true]{border-color:#f5c842;background:var(--yel2)}
+.cl .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5c842;font:800 15px var(--hd);margin-bottom:8px}
+.cl b{display:block;font-family:var(--hd);font-size:17px;margin-bottom:4px}
+.cl p{margin:0;font-size:15px;color:var(--muted);display:none}
+.cl[aria-pressed=true] p{display:block}
+@media(max-width:860px){.clues{grid-template-columns:minmax(0,1fr)}.xr{height:560px}.xr .back pre{font-size:12px}.xr .ln{white-space:pre-wrap;word-break:break-all;padding:0 14px}}
+</style>
+<section class="panel wrap" id="p-xray" role="tabpanel" aria-labelledby="t-xray">
+  <div class="intro"><h2>Every page has HTML behind it. Let's look.</h2></div>
+  <div class="todo"><span>👉</span><div>Press <u>Play the X-ray</u> and watch, or drag the yellow circle yourself. The left side shows the HTML behind the page.</div></div>
+  <div class="card browser">
+    <div class="bbar"><i></i><i></i><i></i><span class="btab">RailQuick | Sign in</span></div>
+    <div class="addr">🔒<span class="pill">https://railquick-login.example.net/signin</span></div>
+    <div class="xr" id="x-box" style="--cut:28%">
+      <div class="layer back"><pre id="x-code"></pre></div>
+      <div class="layer front" aria-hidden="true">
+        <div class="lcard"><div class="logo">🚆 RailQuick</div><p>Sign in to see your tickets</p><div class="in">Username</div><div class="in">Password</div><div class="go">Sign in</div><small>Safe and secure login</small></div>
+      </div>
+      <span class="tagx l">What the browser reads</span><span class="tagx r">What you see</span>
+      <div class="handle" id="x-handle"><span role="slider" tabindex="0" aria-label="X-ray slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" id="x-knob">↔</span></div>
+    </div>
+  </div>
+  <div class="btnrow" style="margin-top:14px"><button class="btn big play" id="x-play">▶ Play the X-ray</button><button class="btn" id="x-hide">Show the page again</button></div>
+  <div class="clues">
+    <button class="cl" aria-pressed="false" data-c="1"><span class="num">1</span><b>A forgotten comment</b><p>Comments never show on the page, but anyone can read them in View Source. This one leaks a note the developer forgot to remove.</p></button>
+    <button class="cl" aria-pressed="false" data-c="2"><span class="num">2</span><b>A hidden field</b><p><code>type="hidden"</code> means "don't draw this box". It is still in the HTML and still gets sent. Hidden is not secret.</p></button>
+    <button class="cl" aria-pressed="false" data-c="3"><span class="num">3</span><b>Where the password goes</b><p>The page looks like RailQuick, but <code>action</code> sends your password to a different site. This is the clue that matters most.</p></button>
+  </div>
+  <div class="card say" style="margin-top:16px"><b>The big idea</b>Anyone can copy how a page <i>looks</i>. The HTML tells you what it really <i>does</i>. A security analyst reads the HTML, especially the form's <code>action</code>.<br><span class="word">Try it on any real site: right-click → <em>View Page Source</em> (or Ctrl+U / ⌥⌘U)</span></div>
+  <p class="safe">⚠️ This is a made-up fake page built for learning. The addresses are not real. Never type a real password into a page you are not sure about.</p>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* one-click demos: each play button runs a script; pressing it again, Reset or another tab stops it */
+let playTok=0,playBtn=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stopPlay(){playTok++;if(playBtn){playBtn.textContent=playBtn.dataset.lbl;playBtn.classList.remove('playing')}playBtn=null}
+async function play(btn,fn){if(playBtn===btn){stopPlay();return}stopPlay();const tok=playTok;playBtn=btn;btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent='⏸ Stop';btn.classList.add('playing');
+  const ok=()=>tok===playTok;try{await fn(ok,async ms=>{await wait(ms);if(!ok())throw 0})}catch(e){}if(ok())stopPlay()}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* tiny HTML highlighter: works on raw text, returns safe HTML */
+function hi(src){
+  let out='',i=0;
+  while(i<src.length){
+    if(src.startsWith('<!--',i)){const e=src.indexOf('-->',i);const j=e<0?src.length:e+3;out+='<span class="c">'+esc(src.slice(i,j))+'</span>';i=j;continue}
+    if(src[i]==='<'){const e=src.indexOf('>',i);const j=e<0?src.length:e+1;const tag=src.slice(i,j);
+      const m=tag.match(/^(<\/?[!\w-]*)([\s\S]*?)(\/?>?)$/);
+      if(m){out+='<span class="t">'+esc(m[1])+'</span>'+m[2].replace(/([\w-]+)(=)("[^"]*"|'[^']*')|([^]+?)/g,(w,a,eq,v,o)=>a?'<span class="a">'+esc(a)+'</span>'+eq+'<span class="s">'+esc(v)+'</span>':esc(o))+'<span class="t">'+esc(m[3])+'</span>'}
+      else out+=esc(tag);i=j;continue}
+    const e=src.indexOf('<',i);const j=e<0?src.length:e;out+='<span class="tx">'+esc(src.slice(i,j))+'</span>';i=j}
+  return out}
+function lines(src,mark){return src.split('\n').map((l,i)=>`<span class="ln${mark&&mark(i,l)?' '+mark(i,l):''}">${hi(l)||' '}</span>`).join('')}
+
+/* ---------- tabs ---------- */
+const names={build:'build',link:'links',form:'forms',xray:'xray'};
+function show(k){$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.id==='t-'+k));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));try{history.replaceState(null,'','#'+names[k])}catch(e){}}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{stopPlay();show(t.id.slice(2))}));
+
+/* ---------- TAB 1 ---------- */
+{
+const train="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110"><rect x="0" y="98" width="240" height="6" fill="#c9cfda"/><rect x="20" y="30" width="190" height="60" rx="22" fill="#2f6fd0"/><rect x="38" y="44" width="30" height="20" rx="5" fill="#e8f0fd"/><rect x="80" y="44" width="30" height="20" rx="5" fill="#e8f0fd"/><rect x="122" y="44" width="30" height="20" rx="5" fill="#e8f0fd"/><path d="M168 44h24q10 0 12 20h-36z" fill="#e8f0fd"/><rect x="20" y="72" width="190" height="6" fill="#f5c842"/><circle cx="60" cy="94" r="9" fill="#1b2333"/><circle cx="170" cy="94" r="9" fill="#1b2333"/></svg>');
+const skel='<!DOCTYPE html>\n<html>\n<head>\n  <title>RailQuick</title>\n</head>\n<body>\n</body>\n</html>';
+const steps=[
+ {add:null,t:'The skeleton',x:'Every page starts like this. <code>&lt;head&gt;</code> holds facts about the page. <code>&lt;title&gt;</code> is the name on the browser tab. <code>&lt;body&gt;</code> is everything you see. The page is still empty, but look at the tab name!',w:'title',an:[['o','opening tag','<title>'],['ct','content','RailQuick'],['o','closing tag','</title>']]},
+ {add:'  <h1>RailQuick</h1>',t:'A big heading',x:'<code>&lt;h1&gt;</code> is the biggest heading. There are six sizes, h1 to h6.',w:'h1 = heading 1',an:[['o','opening tag','<h1>'],['ct','content','RailQuick'],['o','closing tag','</h1>']]},
+ {add:'  <p>Book train tickets in 3 easy steps.</p>',t:'A paragraph',x:'<code>&lt;p&gt;</code> wraps a block of normal text.',w:'p = paragraph'},
+ {add:'  <h2>Why travel with us</h2>\n  <ul>\n    <li>Fast booking</li>\n    <li>Easy refunds</li>\n  </ul>',t:'A list',x:'<code>&lt;ul&gt;</code> starts a bullet list. Each <code>&lt;li&gt;</code> is one item. Notice the tags sit <i>inside</i> other tags.',w:'ul = list, li = list item'},
+ {add:'  <img src="train.svg" alt="A blue train">',t:'An image',x:'<code>&lt;img&gt;</code> has no closing tag. <code>src</code> says which picture to show. <code>alt</code> describes it for people who can\'t see it.',w:'attribute = extra info inside a tag',an:[['o','tag','<img'],['at','attribute','src="train.svg"'],['at','attribute','alt="A blue train"'],['o','end','>']]},
+ {add:'  <a href="https://www.scaler.com/">Learn with Scaler</a>',t:'A link',x:'<code>&lt;a&gt;</code> makes a link. You see the words in the middle. The browser goes to <code>href</code>. Tab 2 shows why that matters.',w:'href = where the link really goes',an:[['o','tag','<a'],['at','real destination','href="https://www.scaler.com/"'],['ct','words you see','Learn with Scaler'],['o','closing tag','</a>']]},
+ {add:'  <!-- TODO: remove test login before launch -->',t:'A comment',x:'Comments are notes for developers. Look at the page: nothing changed! But anyone can read comments using View Source.',w:'comment = hidden from the page, not from people'},
+ {add:'  <form action="/search">\n    From <input name="from">\n    To <input name="to">\n    <button>Search</button>\n  </form>',t:'A form',x:'<code>&lt;form&gt;</code> collects what you type. Each <code>&lt;input&gt;</code> is a box. <code>action</code> says where the answers get sent. Tab 3 shows what happens next.',w:'action = where the form sends your answers'}
+];
+let n=0,src=skel,watch=true;const fresh=new Set();
+const code=$('#b-code'),ta=$('#b-ta'),fr=$('#b-frame');
+const prog=$('#b-prog');steps.forEach(()=>prog.append(document.createElement('i')));
+const css='<style>body{font-family:Georgia,serif;margin:18px;color:#111}img{max-width:220px;display:block;margin:8px 0}</style>';
+function render(){
+  if(watch)code.innerHTML=lines(src,i=>fresh.has(i)?'new':'');
+  const t=src.match(/<title>([\s\S]*?)<\/title>/i);$('#b-tab').textContent=t&&t[1].trim()?t[1].trim():'Untitled';
+  fr.srcdoc=css+src.replace(/train\.svg/g,train);
+  [...prog.children].forEach((e,i)=>e.classList.toggle('on',i<n));
+  $('#b-next').disabled=n>=steps.length;
+  $('#b-next').textContent=n===0?'Start with the skeleton ▶':n>=steps.length?'All done ✓':'Add the next line ▶';
+}
+function say(s){$('#b-title').textContent=s.t;$('#b-text').innerHTML=s.x;$('#b-word').innerHTML=s.w?'New word: <em>'+esc(s.w)+'</em>':'';
+  $('#b-anat').innerHTML=s.an?'<div class="anat">'+s.an.map(([c,l,v])=>`<span class="${c}">${esc(v)}<small>${l}</small></span>`).join('')+'</div>':''}
+function next(){
+  if(n>=steps.length)return;const s=steps[n];fresh.clear();
+  if(s.add){const ls=src.split('\n');const at=ls.findIndex(l=>l.trim()==='</body>');const add=s.add.split('\n');ls.splice(at,0,...add);add.forEach((_,k)=>fresh.add(at+k));src=ls.join('\n')}
+  else src.split('\n').forEach((_,i)=>fresh.add(i));
+  n++;say(s);render();
+  const el=code.querySelector('.ln.new');if(el)code.scrollTop=Math.max(0,el.offsetTop-code.clientHeight/2);
+}
+function reset(){n=0;src=skel;fresh.clear();$('#b-title').textContent='An empty page';$('#b-text').textContent='Press the blue button to start.';$('#b-word').textContent='';$('#b-anat').innerHTML='';ta.value=src;render();code.innerHTML=lines('<!-- nothing yet -->')}
+$('#b-next').addEventListener('click',()=>{stopPlay();next()});$('#b-reset').addEventListener('click',()=>{stopPlay();setMode(true);reset()});
+$('#b-play').addEventListener('click',e=>play(e.currentTarget,async(ok,w)=>{setMode(true);if(n>=steps.length)reset();while(n<steps.length){next();await w(n===1?4500:3800)}}));
+function setMode(w){watch=w;$('#b-watch').setAttribute('aria-pressed',w);$('#b-edit').setAttribute('aria-pressed',!w);code.hidden=!w;ta.hidden=w;$('#b-chipbox').hidden=w;$('#b-next').hidden=!w;$('#b-play').hidden=!w;if(!w)stopPlay();
+  if(!w){ta.value=src;ta.focus();$('#b-title').textContent='Your turn';$('#b-text').innerHTML='Change any word in the code. The page updates as you type. Try changing the <code>&lt;h1&gt;</code> text, or use a quick-add button.';$('#b-word').textContent='';$('#b-anat').innerHTML=''}
+  else{fresh.clear();render()}}
+$('#b-watch').addEventListener('click',()=>setMode(true));$('#b-edit').addEventListener('click',()=>setMode(false));
+ta.addEventListener('input',()=>{src=ta.value;render()});
+[['<h2>','  <h2>My heading</h2>'],['<p>','  <p>Some text.</p>'],['<b>','  <p><b>Bold</b> words</p>'],['<li>','  <ul><li>New item</li></ul>'],['<a>','  <a href="https://www.scaler.com/">A link</a>'],['<input>','  <input name="city" placeholder="City">'],['<button>','  <button>Click me</button>']].forEach(([l,c])=>{const b=document.createElement('button');b.textContent=l;b.addEventListener('click',()=>{const ls=ta.value.split('\n');let at=ls.findIndex(x=>x.trim()==='</body>');if(at<0)at=ls.length;ls.splice(at,0,c);ta.value=ls.join('\n');src=ta.value;render()});$('#b-chips').append(b)});
+reset();
+}
+
+/* ---------- TAB 2 ---------- */
+{
+const L=[
+ {w:'Check your booking',h:'https://www.railquick.example/bookings',ok:true,v:'The words and the address agree. It goes to the real RailQuick site.'},
+ {w:'www.railquick.example/refund',h:'https://railquick-refund.example.net/claim',ok:false,v:'The words <i>look</i> like an address, but they are only words. The real address is a different site.'},
+ {w:'Verify my account',h:'http://collect-data.example.net/login',ok:false,v:'A scary message and a big button, and it goes to a site that is not RailQuick at all.'}];
+const seen=new Set();const st=$('#l-status');
+function pick(k,el){const d=L[k];$$('.lk,.lkbtn').forEach(x=>x.classList.toggle('on',x===el));
+  st.textContent=d.h;st.classList.add('on');$('#l-words').textContent=d.w;$('#l-href').textContent=d.h;
+  const v=$('#l-verdict');v.className='verdict '+(d.ok?'ok':'bad');v.innerHTML=`<span>${d.ok?'✅':'🚩'}</span><span>${d.ok?'Match.':'Mismatch!'} ${d.v}</span>`;
+  $('#l-code').innerHTML=`<span class="ln" style="white-space:pre-wrap;word-break:break-all"><span class="t">&lt;a</span> <span class="a">href</span>=<span class="h s">"${esc(d.h)}"</span><span class="t">&gt;</span><span class="w tx">${esc(d.w)}</span><span class="t">&lt;/a&gt;</span></span>`;
+  seen.add(k);$$('#l-seen i').forEach((e,i)=>e.classList.toggle('on',seen.has(i)))}
+$('#l-play').addEventListener('click',e=>play(e.currentTarget,async(ok,w)=>{const els=$$('.lk,.lkbtn');for(let k=0;k<3;k++){pick(k,els[k]);await w(4200)}st.classList.remove('on')}));
+$$('.lk,.lkbtn').forEach(el=>{const k=+el.dataset.k;['mouseenter','focus','click'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();pick(k,el)}));
+  el.addEventListener('mouseleave',()=>st.classList.remove('on'));el.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()})});
+}
+
+/* ---------- TAB 3 ---------- */
+{
+const nm=['from','to','date','class'];
+const base='https://www.railquick.example/search';
+let hot=-1;
+function codeF(){const v=nm.map((_,i)=>$('#f'+i).value);
+  const c=['<form action="/search" method="GET">',
+  `  <input <span class="k0">name="from"</span>>`,
+  `  <input <span class="k1">name="to"</span>>`,
+  `  <input <span class="k2">name="date"</span> type="date">`,
+  `  <select <span class="k3">name="class"</span>>…</select>`,
+  '  <button>Search</button>','</form>'];
+  // highlight by hand: build safe html per line
+  $('#f-code').innerHTML=c.map((l,i)=>{let h=l.includes('<span')?l.replace(/^(\s*)<(\w+) (<span class="k\d">)name="(\w+)"<\/span>(.*)$/,(m,s,t,sp,nmv,rest)=>`${s}<span class="t">&lt;${t}</span> ${sp}<span class="a">name</span>=<span class="s">"${nmv}"</span></span>${hi(rest)}`):hi(l);return `<span class="ln${hot>=0&&i===hot+1?' hl':''}">${h}</span>`}).join('');
+  const q=nm.map((k,i)=>`<span class="p p${i}${i===hot?' hot':''}">${esc(k)}=${esc(new URLSearchParams({[k]:v[i]}).toString().split('=')[1]||'')}</span>`).join('<span class="amp">&amp;</span>');
+  $('#f-url').innerHTML=`<span class="base">${base}</span><span class="q">?</span>${q}`}
+nm.forEach((_,i)=>{const el=$('#f'+i);['input','change'].forEach(e=>el.addEventListener(e,codeF));
+  el.addEventListener('focus',()=>{hot=i;$$('.fld[data-i]').forEach(f=>f.classList.toggle('hot',+f.dataset.i===i));codeF()});
+  el.addEventListener('blur',()=>{hot=-1;$$('.fld[data-i]').forEach(f=>f.classList.remove('hot'));codeF()})});
+codeF();
+async function search(){
+  const v=nm.map((_,i)=>$('#f'+i).value);const full=base+'?'+new URLSearchParams(Object.fromEntries(nm.map((k,i)=>[k,v[i]]))).toString();
+  const res=$('#f-res');res.hidden=false;$('#f-addr').textContent='';$('#f-tab').innerHTML='';
+  const from=$('#f-url').getBoundingClientRect(),to=$('#f-addr').getBoundingClientRect();
+  if(!reduce){const f=document.createElement('div');f.className='fly';f.textContent='?'+full.split('?')[1];document.body.append(f);
+    f.style.left=from.left+'px';f.style.top=from.top+'px';
+    await f.animate([{transform:'translate(0,0)'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px)`}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).finished;f.remove()}
+  $('#f-addr').textContent=full;
+  for(let i=0;i<nm.length;i++){$('#f-tab').insertAdjacentHTML('beforeend',`<tr><td>${esc(nm[i])}</td><td>= <span class="p p${i}" style="padding:1px 6px;border-radius:6px">${esc(v[i])}</span></td></tr>`);if(!reduce)await new Promise(r=>setTimeout(r,250))}
+  res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+$('#f-go').addEventListener('click',()=>{stopPlay();search()});
+async function typeIn(i,txt,w){const el=$('#f'+i);el.focus({preventScroll:true});el.value='';el.dispatchEvent(new Event('input'));
+  for(const ch of txt){el.value+=ch;el.dispatchEvent(new Event('input'));await w(reduce?0:140)}await w(700)}
+$('#f-play').addEventListener('click',e=>play(e.currentTarget,async(ok,w)=>{$('#f-res').hidden=true;
+  await typeIn(0,'Pune',w);await typeIn(1,'Goa',w);
+  const d=$('#f2');d.focus({preventScroll:true});d.value='2026-12-24';d.dispatchEvent(new Event('change'));await w(1300);
+  const c=$('#f3');c.focus({preventScroll:true});c.value='SL';c.dispatchEvent(new Event('change'));await w(1300);
+  c.blur();await w(400);if(ok())await search()}));
+
+/* GET vs POST */
+let method='GET';
+function rm(){const u=$('#m-user').value,p=$('#m-pass').value;const qs=`user=${esc(encodeURIComponent(u))}&amp;password=<span class="pw">${esc(encodeURIComponent(p))}</span>`;
+  const env=$('#m-env'),say=$('#m-say');
+  if(method==='GET'){$('#m-addr').innerHTML='https://www.railquick.example/login?'+qs;env.classList.remove('full');$('#m-body').textContent='Empty';
+    say.className='verdict bad';say.innerHTML='<span>🚩</span><span>Your password is in the address bar. It gets saved in browser history and in server logs, and anyone behind you can read it. GET is fine for searches, never for passwords.</span>'}
+  else{$('#m-addr').textContent='https://www.railquick.example/login';env.classList.add('full');$('#m-body').innerHTML=qs;
+    say.className='verdict ok';say.innerHTML='<span>✅</span><span>The address bar stays clean. The answers travel inside the request body instead. HTTPS (the 🔒) is still needed to keep that body locked on the way.</span>'}
+  $('#m-code').innerHTML=lines(`<form action="/login" method="${method}">\n  <input name="user">\n  <input name="password" type="password">\n  <button>Sign in</button>\n</form>`,i=>i===0?'hl':'');
+  $('#m-get').setAttribute('aria-pressed',method==='GET');$('#m-post').setAttribute('aria-pressed',method==='POST')}
+$('#m-get').addEventListener('click',()=>{stopPlay();method='GET';rm()});$('#m-post').addEventListener('click',()=>{stopPlay();method='POST';rm()});
+$('#m-play').addEventListener('click',e=>play(e.currentTarget,async(ok,w)=>{method='GET';rm();await w(5500);method='POST';rm();await w(1500)}));
+$('#m-user').addEventListener('input',rm);$('#m-pass').addEventListener('input',rm);rm();
+}
+
+/* ---------- TAB 4 ---------- */
+{
+const X=`<!DOCTYPE html>
+<html>
+<head>
+  <title>RailQuick | Sign in</title>
+</head>
+<body>
+  <!-- copied from railquick.example, old admin: test / test123 -->
+  <h1>RailQuick</h1>
+  <p>Sign in to see your tickets</p>
+  <form action="https://collect-data.example.net/save" method="POST">
+    <input name="username" placeholder="Username">
+    <input name="password" type="password" placeholder="Password">
+    <input type="hidden" name="victim_id" value="A-1042">
+    <button>Sign in</button>
+  </form>
+  <small>Safe and secure login</small>
+</body>
+</html>`;
+const clueLine={1:6,2:12,3:9};
+let lit=0;
+function draw(){$('#x-code').innerHTML=X.split('\n').map((l,i)=>{const c=Object.keys(clueLine).find(k=>clueLine[k]===i);return `<span class="ln${c?' clue'+(+c===lit?' lit':''):''}">${hi(l)}${c?`<span class="pin">${c}</span>`:''}</span>`}).join('')}
+draw();
+const box=$('#x-box'),knob=$('#x-knob');
+function setCut(p,anim){p=Math.max(0,Math.min(100,p));if(anim&&!reduce){const from=parseFloat(getComputedStyle(box).getPropertyValue('--cut'))||28;const t0=performance.now();const go=t=>{const k=Math.min(1,(t-t0)/900);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.style.setProperty('--cut',(from+(p-from)*e)+'%');if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}else box.style.setProperty('--cut',p+'%');knob.setAttribute('aria-valuenow',Math.round(p))}
+let drag=false;
+function at(e){const r=box.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)}
+box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);at(e)});
+box.addEventListener('pointermove',e=>{if(drag)at(e)});
+box.addEventListener('pointerup',()=>drag=false);box.addEventListener('pointercancel',()=>drag=false);
+knob.addEventListener('keydown',e=>{const v=+knob.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){setCut(v-5);e.preventDefault()}if(e.key==='ArrowRight'){setCut(v+5);e.preventDefault()}});
+function clue(c){$$('.cl').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.c===c));lit=c;draw()}
+$('#x-play').addEventListener('click',e=>play(e.currentTarget,async(ok,w)=>{clue(0);setCut(0,true);await w(1200);setCut(100,true);await w(1800);for(const c of [1,2,3]){clue(c);await w(4500)}}));
+$('#x-hide').addEventListener('click',()=>{stopPlay();clue(0);setCut(0,true)});
+box.addEventListener('pointerdown',stopPlay);
+$$('.cl').forEach(b=>b.addEventListener('click',()=>{stopPlay();const c=+b.dataset.c;const on=b.getAttribute('aria-pressed')!=='true';
+  $$('.cl').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));lit=on?c:0;draw();if(on)setCut(100,true)}));
+}
+
+let hk='';try{hk=location.hash.slice(1)}catch(e){}const k=Object.keys(names).find(k=>names[k]===hk);if(k)show(k);
+</script>
+</body>
+</html>
